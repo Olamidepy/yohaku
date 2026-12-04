@@ -160,7 +160,7 @@ export default function Home() {
                 Never touched.
               </h2>
             </div>
-            <p className="max-w-xs text-muted-foreground">Launched through {SITE.launchpad}&apos;s protected launch on {SITE.chain}. Every number is fixed in code at launch.</p>
+            <p className="max-w-xs text-muted-foreground">A protected launch on {SITE.chain}. Every number is fixed in code at launch.</p>
           </Reveal>
 
           <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
@@ -265,8 +265,8 @@ export default function Home() {
                   </Link>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="rounded-full border-white bg-transparent px-6 text-white hover:bg-white/10 hover:text-white">
-                  <a href={TOKEN.coinPage ?? SITE.launchpadUrl} target="_blank" rel="noopener noreferrer">
-                    {SITE.launchpad}
+                  <a href={TOKEN.dexscreener} target="_blank" rel="noopener noreferrer">
+                    Chart
                     <ArrowUpRight />
                   </a>
                 </Button>

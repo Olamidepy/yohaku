@@ -41,7 +41,7 @@ function TokenPill({ eth }: { eth: boolean }) {
 
 /**
  * Trade card. Reads the live price from the official Uniswap v4 pool.
- * Orders are placed on Programmable (the only router allowed during launch protection) or Uniswap.
+ * Orders are placed on Uniswap.
  */
 export function Swap() {
   const [side, setSide] = React.useState<"buy" | "sell">("buy");
@@ -56,8 +56,7 @@ export function Swap() {
     return () => clearInterval(id);
   }, []);
   const protectedLeft = !live ? 0 : startedAt ? Math.max(0, Math.ceil(startedAt + TOKEN.protectionSeconds - now / 1000)) : TOKEN.protectionSeconds;
-  const coinPage = TOKEN.coinPage ?? SITE.launchpadUrl;
-  const href = TOKEN.coinPage ?? TOKEN.uniswap ?? coinPage;
+  const href = TOKEN.uniswap;
 
   // Anti-sniper fee: starts high at launch and falls in a straight line to the normal fee.
   const normalFee = TOKEN.platformFee + TOKEN.creatorFee;

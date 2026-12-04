@@ -14,17 +14,15 @@ export const SITE = {
   kana: "よはく",
   tagline: "The space left on purpose.",
   description:
-    "Yohaku (余白) is the Japanese idea of white space: the part of a page left empty on purpose, so everything else can breathe. A quiet token on Ethereum, launched on Programmable.",
+    "Yohaku (余白) is the Japanese idea of white space: the part of a page left empty on purpose, so everything else can breathe. A quiet token on Ethereum.",
   url: env(process.env.NEXT_PUBLIC_APP_URL) ?? "https://www.yohamarket.xyz",
   x: env(process.env.NEXT_PUBLIC_X_URL) ?? "https://x.com/yoha_market",
   xHandle: env(process.env.NEXT_PUBLIC_X_HANDLE) ?? "@yoha_market",
   chain: "Ethereum",
-  launchpad: "Programmable",
-  launchpadUrl: "https://programmable.market",
 } as const;
 
 /**
- * The live Yohaku launch on Programmable (launch a2f02324…). Env vars can still override these.
+ * The live Yohaku token. Env vars can still override these.
  */
 const tokenAddress = addr(process.env.NEXT_PUBLIC_YOHAKU_TOKEN_ADDRESS ?? "0xabDAaB65D5B93CD3092D4EF92E090C41c691A4cE");
 const ticker = env(process.env.NEXT_PUBLIC_TOKEN_TICKER) ?? "YOHA";
@@ -38,7 +36,7 @@ export const TOKEN = {
   decimals: 18,
   poolFee: Number(process.env.NEXT_PUBLIC_POOL_FEE || 0),
   tickSpacing: Number(process.env.NEXT_PUBLIC_POOL_TICK_SPACING || 60),
-  /* Programmable launch protection (fixed by Programmable). */
+  /* Launch protection, fixed at launch. */
   protectionSeconds: 300,
   walletCapPct: 2,
   openingFeePct: 99,
@@ -46,9 +44,8 @@ export const TOKEN = {
   minFdvUsd: 15_000,
   /** Creator fee on every buy and sell in the official pool, in percent. */
   creatorFee: Number(process.env.NEXT_PUBLIC_CREATOR_FEE || 4.7),
-  /** Programmable's platform fee, in percent. */
+  /** Platform fee, in percent. */
   platformFee: 0.3,
-  coinPage: env(process.env.NEXT_PUBLIC_PROGRAMMABLE_COIN_URL),
   etherscan: tokenAddress ? `https://etherscan.io/token/${tokenAddress}` : undefined,
   dexscreener: tokenAddress ? `https://dexscreener.com/ethereum/${tokenAddress}` : undefined,
   uniswap: tokenAddress ? `https://app.uniswap.org/swap?chain=mainnet&inputCurrency=NATIVE&outputCurrency=${tokenAddress}` : undefined,
@@ -80,7 +77,7 @@ export const STEPS = [
 
 export const FAQ = [
   { q: "What does Yohaku mean?", a: "余白 (yohaku) is Japanese for the blank margin: the white space on a page, in a painting or a garden that is left empty on purpose. It isn't missing anything. It is what lets everything else be seen." },
-  { q: "What is the Yohaku token?", a: "A fixed-supply token on Ethereum, launched through Programmable. One billion tokens, all of them in the pool from the first block. It is a brand and a statement more than a product: quiet, minimal and permanent." },
+  { q: "What is the Yohaku token?", a: "A fixed-supply token on Ethereum. One billion tokens, all of them in the pool from the first block. It is a brand and a statement more than a product: quiet, minimal and permanent." },
   { q: "Is the liquidity locked?", a: "Yes, forever. The launch contract holds the pool position and has no function to remove or move it. Nobody can pull the liquidity, including us." },
   { q: "How does launch protection work?", a: `For the first ${TOKEN.openingFeeSeconds} seconds the buy fee starts at ${TOKEN.openingFeePct}% and falls steadily to the normal rate. For the first ${TOKEN.protectionSeconds / 60} minutes no wallet can buy or receive more than ${TOKEN.walletCapPct}% of the supply. It stops bots and snipers from taking the launch.` },
   { q: "Where is the official contract?", a: "On this site and on our official X account, posted at launch. Never trust an address sent to you in a DM or posted anywhere else." },

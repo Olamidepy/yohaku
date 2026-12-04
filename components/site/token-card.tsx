@@ -4,7 +4,7 @@ import { CopyAddress } from "@/components/site/copy-address";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { SITE, TOKEN } from "@/lib/data";
+import { TOKEN } from "@/lib/data";
 
 /** Official addresses. Each one stays "At launch" until it is set, so nothing fake can be copied early. */
 export function TokenCard() {
@@ -13,7 +13,6 @@ export function TokenCard() {
     { label: "Pool hook", value: TOKEN.hook },
   ];
   const links = [
-    { label: SITE.launchpad, href: TOKEN.coinPage },
     { label: "Etherscan", href: TOKEN.etherscan },
     { label: "DEX Screener", href: TOKEN.dexscreener },
   ].filter((l): l is { label: string; href: string } => Boolean(l.href));

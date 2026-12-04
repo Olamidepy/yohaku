@@ -22,9 +22,6 @@ export function Footer() {
               {n.label}
             </Link>
           ))}
-          <a href={SITE.launchpadUrl} target="_blank" rel="noopener noreferrer" className="label text-muted-foreground hover:text-foreground">
-            {SITE.launchpad}
-          </a>
           {SITE.x ? (
             <a href={SITE.x} target="_blank" rel="noopener noreferrer" aria-label="Yohaku on X" className="text-muted-foreground hover:text-foreground">
               <XIcon className="size-4" />
